@@ -157,7 +157,7 @@ export const CToast = forwardRef<CToastHandle, object>((_, ref) => {
           <View style={styles.iconWrap}>{params.icon}</View>
         )}
 
-        <CText type="body" style={[styles.message, params?.messageStyle]}>
+        <CText style={[styles.message, params?.messageStyle]}>
           {params?.message}
         </CText>
 

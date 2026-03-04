@@ -20,7 +20,7 @@ import { CText } from "./c-text";
 export type CButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type CButtonSize = "sm" | "md" | "lg";
 
-export type CButtonProps = Omit<TouchableOpacityProps, "style"> & {
+export type CButtonProps = TouchableOpacityProps & {
   label: string;
   variant?: CButtonVariant;
   size?: CButtonSize;
@@ -30,6 +30,8 @@ export type CButtonProps = Omit<TouchableOpacityProps, "style"> & {
   leftIcon?: React.ReactNode;
   /** Icon rendered to the right of the label */
   rightIcon?: React.ReactNode;
+  /** Override the label TextStyle */
+  labelStyle?: import("react-native").TextStyle;
 };
 
 const HEIGHT: Record<CButtonSize, number> = { sm: 32, md: 42, lg: 52 };
@@ -47,6 +49,8 @@ export function CButton({
   disabled = false,
   leftIcon,
   rightIcon,
+  style,
+  labelStyle,
   ...rest
 }: CButtonProps) {
   const { colors, borderRadius } = useTheme();
@@ -89,6 +93,7 @@ export function CButton({
           borderColor: borderMap[variant],
           opacity: isDisabled ? 0.45 : 1,
         },
+        style,
       ]}
       {...rest}
     >
@@ -105,6 +110,7 @@ export function CButton({
                   ? styles.labelLg
                   : styles.labelMd,
               { color: textColorMap[variant] },
+              labelStyle,
             ]}
           >
             {label}
